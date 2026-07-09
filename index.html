@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<!--
+  Touring Radar プライバシーポリシー（TR-006 対応）
+  - 現状の実装に基づく。位置情報の取得・共有・削除、匿名認証、Supabase/Google Maps への委託を記載。
+  - PostHog は走行テスト用ビルドのみで動作し、リリース（公開）ビルドには含めないため、本ポリシー（公開アプリ向け）には記載していない。
+  - 公開前に【要設定】の箇所（事業者名・連絡先・準拠法・公開URL）を実値に差し替えること。
+  - 公開後、本ファイルのURLを ConsentScreen のリンク（現状 https://example.com/privacy）と、
+    App Store / Google Play Data safety・Privacy Nutrition Label の記述に一致させること。
+-->
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Touring Radar プライバシーポリシー</title>
+<style>
+  :root {
+    --bg: #001025; --bg2: #04162e; --surface: #0a1d38; --line: rgba(255,236,200,0.12);
+    --ink: #f6efe2; --muted: #9b9078; --amber: #ffb23e; --green: #57e7a4; --danger: #ff5f6e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 32px 16px; background: var(--bg); color: var(--ink);
+    font-family: -apple-system, "Segoe UI", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
+    line-height: 1.8; font-size: 15px;
+  }
+  .wrap { max-width: 820px; margin: 0 auto; }
+  h1 { font-size: 26px; font-weight: 900; margin: 0 0 4px; letter-spacing: 0.5px; }
+  h1 .accent { color: var(--amber); }
+  .sub { color: var(--muted); margin: 0 0 28px; font-size: 14px; }
+  h2 {
+    font-size: 18px; margin: 30px 0 10px; padding-left: 12px;
+    border-left: 4px solid var(--amber);
+  }
+  h3 { font-size: 15px; margin: 16px 0 6px; color: var(--green); }
+  p, li { margin: 8px 0; }
+  code { background: var(--bg2); color: var(--green); padding: 2px 6px; border-radius: 5px; font-family: Consolas, monospace; font-size: 13px; }
+  table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13.5px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--amber); font-weight: 700; }
+  .note { background: rgba(87,231,164,0.08); border-left: 3px solid var(--green); padding: 10px 14px; border-radius: 6px; margin: 12px 0; font-size: 13.5px; }
+  .warn { background: rgba(255,95,110,0.10); border-left: 3px solid var(--danger); padding: 10px 14px; border-radius: 6px; margin: 12px 0; font-size: 13.5px; }
+  .todo { background: rgba(255,178,62,0.12); border: 1px dashed var(--amber); color: var(--amber); padding: 2px 8px; border-radius: 5px; font-size: 12.5px; font-weight: 700; }
+  ul, ol { margin: 8px 0; padding-left: 22px; }
+  a { color: var(--amber); }
+  hr { border: none; border-top: 1px solid var(--line); margin: 28px 0; }
+  .muted { color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <h1>TOURING <span class="accent">RADAR</span> プライバシーポリシー</h1>
+  <p class="sub">最終更新日: 2026年7月9日 ／ 制定日: <span class="todo">【要設定: 公開日】</span></p>
+
+  <div class="warn">
+    <strong>公開前チェック（このブロックは公開時に削除）</strong>：以下の <span class="todo">【要設定】</span> を実値に差し替えること。
+    ①事業者名 ②連絡先メールアドレス ③準拠法・管轄 ④本ページの公開URL。
+    公開後は、本URLを <code>ConsentScreen</code> のリンク（現状 <code>https://example.com/privacy</code>）と、
+    App Store / Google Play の Data safety・Privacy 記述に一致させること。
+  </div>
+
+  <p>
+    本プライバシーポリシー（以下「本ポリシー」）は、<span class="todo">【要設定: 事業者名 / 開発者名】</span>（以下「当方」）が提供するモバイルアプリ
+    「Touring Radar」（以下「本アプリ」）における、利用者の情報の取り扱いについて定めるものです。
+    本アプリは、ツーリング中の仲間どうしが互いの位置をリアルタイムに共有し、はぐれ（離脱）・停止・通信途絶を通知することを目的としています。
+  </p>
+
+  <h2>1. 取得する情報</h2>
+  <p>本アプリは、サービス提供に必要な範囲で以下の情報を取得・処理します。氏名・メールアドレス・電話番号などの本人を直接特定する情報は取得しません。</p>
+  <table>
+    <thead><tr><th>情報</th><th>内容</th><th>取得方法</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>位置情報</strong></td>
+        <td>緯度・経度、移動速度、進行方向。本アプリの中核機能で利用します。アプリを表示していない間（バックグラウンド）も、ルーム参加中は取得します。</td>
+        <td>端末のGPS（利用者の許可後）</td>
+      </tr>
+      <tr>
+        <td>ニックネーム</td>
+        <td>利用者が任意に入力する表示名。本名である必要はありません。</td>
+        <td>利用者の入力</td>
+      </tr>
+      <tr>
+        <td>匿名利用者ID</td>
+        <td>アカウント登録なしで利用者を識別するための匿名ID（匿名認証により発行）。氏名等とは結び付きません。</td>
+        <td>自動生成（匿名認証）</td>
+      </tr>
+      <tr>
+        <td>ルーム情報</td>
+        <td>参加するルームのコード・参加状況・主催/参加の区別・設定値（自動解散時間等）。</td>
+        <td>利用者の操作</td>
+      </tr>
+      <tr>
+        <td>通知・権限の状態</td>
+        <td>位置情報・通知の許可状態（機能の可否判定に使用）。</td>
+        <td>OSから取得</td>
+      </tr>
+      <tr>
+        <td><strong>走行ログ</strong></td>
+        <td>ルーム参加中の自分の位置・速度・進行方向の履歴（走行経路）。ツーリング後に経路を振り返るための機能で、<strong>お使いの端末の中にのみ保存され、当方のサーバーを含む外部には一切送信されません。</strong></td>
+        <td>端末のGPS（位置共有と同じ取得データを端末内に記録）</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="muted">地図表示には Google Maps を使用します。これに伴い Google 社が同社のプライバシーポリシーに基づき一定の情報を取得する場合があります（第6項参照）。</p>
+
+  <h2>2. 利用目的</h2>
+  <ul>
+    <li>同じルームに参加している仲間との位置情報のリアルタイム共有</li>
+    <li>地図・レーダー上での自分および仲間の位置の表示</li>
+    <li>はぐれ（一定距離以上の離脱）・停止・通信途絶の検知と通知（アラート）</li>
+    <li>ルームの作成・参加・自動解散などの運営</li>
+    <li>ツーリング後の走行経路の振り返り（走行ログの記録・再生。端末内でのみ処理します）</li>
+  </ul>
+  <p>取得した情報を、上記の目的および本人が同意した範囲を超えて利用することはありません。広告目的での利用や第三者への販売は行いません。</p>
+
+  <h2>3. 位置情報の共有について（重要）</h2>
+  <p>
+    本アプリの中核機能として、<strong>あなたの位置情報・ニックネームは、あなたが参加している同じルームの他のメンバーにリアルタイムで共有されます。</strong>
+    これは位置共有アプリとしての本質的な動作であり、ルームに参加した時点でこの共有に同意したものとみなします。
+  </p>
+  <ul>
+    <li>共有範囲は、同じルームに参加しているメンバーに限定されます。</li>
+    <li>ルームから退出する、またはルームが解散すると、共有は停止します。</li>
+    <li>不特定多数への公開や、ルーム外の第三者への位置情報の提供は行いません。</li>
+    <li>走行ログ（第5項）は共有の対象外です。仲間を含む誰にも送信されません。</li>
+  </ul>
+
+  <h2>4. バックグラウンドでの位置情報取得</h2>
+  <p>
+    インカム（無線）が途切れても仲間の位置を見失わないという目的を達成するため、本アプリは<strong>アプリを表示していない間（バックグラウンド）も位置情報を取得・共有します。</strong>
+  </p>
+  <ul>
+    <li>バックグラウンド取得はルーム参加中のみ行い、ルーム退出・解散で停止します。</li>
+    <li>Androidでは、位置共有中であることを示す常時通知（フォアグラウンドサービス通知）を表示します。</li>
+    <li>省電力のため、バックグラウンドでは取得頻度・精度を抑えています。</li>
+    <li>バックグラウンドでの取得には、OSの「常に許可」等の権限が必要です。許可は利用者がいつでも変更できます。</li>
+  </ul>
+
+  <h2>5. 保存期間と削除</h2>
+  <h3>サーバー上のデータ</h3>
+  <ul>
+    <li><strong>位置情報</strong>は、共有のために最新の状態のみを保持し、サーバー上に履歴として蓄積しません。利用者が<strong>ルームを退出する、またはルームが解散すると、サーバー上の当該位置情報は削除されます。</strong></li>
+    <li>ルーム・メンバー情報は、ルームの解散時に関連データとともに削除されます。</li>
+  </ul>
+  <h3>端末内のデータ</h3>
+  <ul>
+    <li><strong>走行ログ</strong>は、お使いの端末の中にのみ保存されます。当方のサーバーには送信されないため、当方が利用者の走行履歴を保有・閲覧することはありません。<strong>アプリ内の操作でいつでも削除でき、本アプリをアンインストールしても削除されます。</strong></li>
+    <li><strong>ニックネーム・匿名ID・アプリの設定</strong>は主に端末内に保存され、<strong>本アプリをアンインストールすると削除されます。</strong></li>
+    <li class="muted">Android版では、本アプリのデータをOSの自動バックアップ（Google へのバックアップ）の対象外に設定しています。iOS版では、利用者が iCloud / コンピュータへの端末バックアップを有効にしている場合、端末内データがその利用者自身のバックアップに含まれることがあります。</li>
+  </ul>
+
+  <h2>6. 第三者サービス（委託先）</h2>
+  <p>本アプリは、サービス提供のため以下の外部サービスを利用しています。これらはデータの保存・処理の委託先であり、目的の範囲で必要な情報を取り扱います。</p>
+  <table>
+    <thead><tr><th>サービス</th><th>役割</th><th>取り扱う情報</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Supabase</td>
+        <td>バックエンド（データベース・リアルタイム同期・匿名認証）。海外のクラウド基盤上で運用されます。</td>
+        <td>位置情報、ニックネーム、匿名ID、ルーム情報</td>
+      </tr>
+      <tr>
+        <td>Google Maps Platform（Google LLC）</td>
+        <td>地図の表示</td>
+        <td>地図表示に伴う利用情報（Google のプライバシーポリシーに準拠）</td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="muted">各社の取り扱いについては、Supabase および Google のプライバシーポリシーをご確認ください。</p>
+
+  <h2>7. 通知</h2>
+  <p>
+    離脱・停止・通信途絶のアラートおよび位置共有中の状態表示のため、端末の通知機能を使用します。
+    これらは<strong>端末内で生成されるローカル通知</strong>であり、外部サーバーからのプッシュ通知のための情報（プッシュトークン等）は取得していません。
+  </p>
+
+  <h2>8. 利用者の選択・コントロール</h2>
+  <ul>
+    <li><strong>位置情報の共有を止める</strong>：ルームから退出する、またはアプリを終了することで共有を停止できます。</li>
+    <li><strong>権限の変更</strong>：端末のOS設定から、位置情報・通知の許可をいつでも変更・取り消しできます（取り消すと一部機能は利用できません）。</li>
+    <li><strong>データの削除</strong>：ルーム退出でサーバー上の位置情報が削除され、アプリのアンインストールで端末内データが削除されます。</li>
+    <li><strong>走行ログの削除</strong>：アプリ内の走行ログ一覧（LOG）から、ログごとにいつでも削除できます。</li>
+  </ul>
+
+  <h2>9. セキュリティ</h2>
+  <ul>
+    <li>通信はすべて暗号化（HTTPS / TLS）して行います。</li>
+    <li>サーバー側のアクセス制御により、各データは本人および同じルームのメンバーに限って参照できるよう制限しています。</li>
+    <li>アカウント登録（氏名・メール・パスワード）を不要とする匿名認証を採用し、取得する個人情報を最小化しています。</li>
+  </ul>
+
+  <h2>10. お子様のプライバシー</h2>
+  <p>
+    本アプリは、主にツーリング（オートバイ・自動車等）での利用を想定しており、お子様による利用を想定していません。
+    保護者の同意なくお子様の情報を意図的に取得することはありません。
+  </p>
+
+  <h2>11. 本ポリシーの変更</h2>
+  <p>
+    本ポリシーは、法令の変更や機能追加に応じて改定することがあります。重要な変更がある場合は、本アプリ内またはストア掲載ページ等で告知します。
+    変更後に本アプリを継続して利用された場合、変更後のポリシーに同意したものとみなします。
+  </p>
+
+  <h2>12. お問い合わせ</h2>
+  <p>
+    本ポリシーおよび個人情報の取り扱いに関するお問い合わせは、以下までご連絡ください。<br>
+    事業者名：<span class="todo">【要設定: 事業者名 / 開発者名】</span><br>
+    連絡先：<span class="todo">【要設定: 連絡先メールアドレス】</span><br>
+    準拠法・管轄：<span class="todo">【要設定: 例「日本法に準拠し、◯◯地方裁判所を専属的合意管轄とする」】</span>
+  </p>
+
+  <hr>
+
+  <div class="note">
+    <strong>ストア掲載との整合（公開前の作業メモ・公開時は削除）</strong>
+    <ul>
+      <li><strong>Google Play Data safety</strong>：「位置情報（おおよそ/正確）」を収集・共有=Yes、目的=アプリ機能、バックグラウンド取得=Yes、暗号化=Yes、削除リクエスト可=（退出/アンインストールで削除）として申告。</li>
+      <li><strong>App Store Privacy Nutrition Label</strong>：データ種別「位置情報（正確）」を「App機能のため」に使用、ユーザーにリンクしない（匿名）として申告。トラッキングは行わない。</li>
+      <li><strong>注（走行ログ）</strong>：走行ログは端末内にのみ保存され外部送信されないため、Data safety の「収集（collected）」・Nutrition Label の申告対象には該当しない（両ストアとも端末外へ送信されないデータは申告不要）。申告の変更は不要だが、審査メモ・レビュー用説明には「経路履歴はオンデバイス保存のみ」と明記すると審査がスムーズ。</li>
+      <li><strong>アプリ内</strong>：<code>ConsentScreen</code> のリンクを本ページの公開URLに差し替える。</li>
+      <li><strong>注</strong>：分析ツール（PostHog）は走行テスト用ビルドのみで動作し、公開（production）ビルドには含めないため、本ポリシーおよびストア申告には含めていない。公開ビルドに分析を含める方針に変更する場合は、本ポリシーと各申告に追記が必要。</li>
+      <li><strong>注</strong>：利用規約（Terms of Service）は本ポリシーとは別途整備が必要（TR-006 の残作業）。</li>
+    </ul>
+  </div>
+
+  <p class="sub" style="margin-top:24px">Touring Radar · Privacy Policy · 実装ベース作成（TR-006）</p>
+
+</div>
+</body>
+</html>
